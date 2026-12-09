@@ -1,0 +1,22 @@
+{
+  "name": "oui",
+  "version": "0.1.0",
+  "description": "Look up MAC address vendors from the terminal",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "oui": "./index.ts"
+  },
+  "scripts": {
+    "dev": "bun index.ts",
+    "test": "bun test",
+    "typecheck": "bun check"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  }
+}
