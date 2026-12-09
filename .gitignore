@@ -6,6 +6,9 @@ out
 dist
 *.tgz
 
+# bun compile temp files
+*.bun-build
+
 # code coverage
 coverage
 *.lcov

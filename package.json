@@ -11,7 +11,8 @@
   "scripts": {
     "dev": "bun index.ts",
     "test": "bun test",
-    "typecheck": "bun check"
+    "typecheck": "bun check",
+    "build:binaries": "bun run scripts/build-binaries.ts"
   },
   "devDependencies": {
     "@types/bun": "latest"
