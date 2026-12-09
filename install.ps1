@@ -17,6 +17,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+$ProgressPreference = "SilentlyContinue"
 
 $repo = if ($env:OUI_REPO) { $env:OUI_REPO } else { "Oatmeal4Breakfast/oui" }
 
@@ -28,15 +29,27 @@ if (-not $InstallDir) {
     $InstallDir = Join-Path $localAppData "Programs\oui"
 }
 
-$architecture = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture
-if ($architecture -eq [System.Runtime.InteropServices.Architecture]::X64) {
-    $asset = "oui-windows-x64.exe"
+# RuntimeInformation.OSArchitecture returns $null in some Windows PowerShell
+# 5.1 sessions, so use the environment variables Windows always sets instead.
+$rawArchitecture = if ($env:PROCESSOR_ARCHITEW6432) {
+    $env:PROCESSOR_ARCHITEW6432
 }
-elseif ($architecture -eq [System.Runtime.InteropServices.Architecture]::Arm64) {
-    $asset = "oui-windows-arm64.exe"
+elseif ($env:PROCESSOR_ARCHITECTURE) {
+    $env:PROCESSOR_ARCHITECTURE
 }
 else {
-    throw "oui: unsupported architecture: $architecture"
+    ""
+}
+
+switch ($rawArchitecture.Trim().ToUpperInvariant()) {
+    "AMD64" { $asset = "oui-windows-x64.exe" }
+    "ARM64" { $asset = "oui-windows-arm64.exe" }
+    "X86" {
+        throw "oui: 32-bit Windows is not supported. Download the x64 binary from https://github.com/$repo/releases."
+    }
+    default {
+        throw "oui: could not determine the Windows architecture (PROCESSOR_ARCHITECTURE='$env:PROCESSOR_ARCHITECTURE', PROCESSOR_ARCHITEW6432='$env:PROCESSOR_ARCHITEW6432')."
+    }
 }
 
 $baseUrl = if ($env:OUI_BASE_URL) {
