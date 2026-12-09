@@ -11,66 +11,34 @@ A small Bun CLI for looking up MAC address vendors using the
 
 ```bash
 bun install
+bun link
 ```
 
-Optionally link the command globally:
+If `oui` isn't found after linking, add Bun's global bin directory to your
+`PATH`:
 
-```bash
-bun link
+```zsh
+export PATH="$HOME/.bun/bin:$PATH"
 ```
 
 ## Usage
 
 ```bash
-bun run index.ts 00:1A:2B:3C:4D:5E
-```
-
-Once linked, use `oui` directly:
-
-```bash
 oui 00:1A:2B:3C:4D:5E
 ```
 
-Pass multiple addresses or just a six-digit OUI prefix:
+Full MAC addresses and six-digit OUI prefixes are both accepted. Separators
+(`:`, `-`, `.`, spaces) are optional.
 
 ```bash
-oui 001A2B 3C:5A:B4:00:00:00
+oui 001A2B
+oui 00-1A-2B-3C-4D-5E A4:83:E7
 ```
 
-Input is case-insensitive and accepts `:`, `-`, `.`, and spaces as
-separators. Longer input is matched by its first six hex digits.
-
-### Options
-
-| Option            | Description                        |
-| ----------------- | ---------------------------------- |
-| `-j`, `--json`    | Print the raw API response as JSON |
-| `--no-color`      | Disable colored output             |
-| `-h`, `--help`    | Show help                          |
-| `-v`, `--version` | Show the version                   |
-
-Set `NO_COLOR=1` to disable colors, or `FORCE_COLOR=1` to force them.
-`MACLOOKUP_API_BASE` can override the API base URL.
-
-### Example output
-
-```
-  00:1A:2B:3C:4D:5E  ·  MA-L
-  ────────────────────────────────────────────────────────────
-  Company   Ayecom Technology Co., Ltd.
-  Country   TW
-  Address   No. 25, R&D Road 2, Science-Based Industrial Park,
-            Hsinchu 300, TW
-  Block     00:1A:2B:00:00:00 – 00:1A:2B:FF:FF:FF
-  Type      MA-L  ·  16,777,215 addresses
-  Updated   2015-11-17
-```
-
-## Development
+Without linking, run it directly:
 
 ```bash
-bun run dev 00:1A:2B:3C:4D:5E  # run locally
-bun test                       # run tests
-bun run typecheck              # type check
-bun run fmt                    # format
+bun run index.ts 00:1A:2B:3C:4D:5E
 ```
+
+Run `oui --help` for the available options.
